@@ -121,112 +121,22 @@
     <canvas id="petals-canvas"></canvas>
 
     <!-- ==========================================
-         1. PANTALLA DE BIENVENIDA LUMINOSA
+         REPRODUCTOR FLOTANTE SIMPLE: CANCION.MP3
     =========================================== -->
-    <div id="welcome-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-ivory via-pearl to-champagne text-charcoal p-6 text-center">
-        <!-- Marcos decorativos dorados -->
-        <div class="absolute inset-4 md:inset-8 border border-gold/40 rounded-3xl pointer-events-none"></div>
-        <div class="absolute inset-6 md:inset-10 border border-gold/20 rounded-2xl pointer-events-none"></div>
-
-        <div class="relative z-10 max-w-lg mx-auto space-y-6">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/70 border border-gold/30 text-gold-dark text-[11px] tracking-[0.3em] uppercase shadow-sm">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                <span>Nuestra Boda</span>
+    <div id="music-widget" class="fixed bottom-5 right-5 z-40 hidden flex-col items-end gap-2">
+        <button id="audio-toggle-btn" type="button" title="Reproducir o pausar música" class="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white/95 backdrop-blur-md text-gold-dark border border-gold/50 shadow-lg hover:scale-105 transition-all duration-300 music-paused cursor-pointer">
+            <div class="flex items-end gap-[3px] h-4 shrink-0">
+                <div class="music-bar" style="animation-delay: 0s;"></div>
+                <div class="music-bar" style="animation-delay: 0.3s;"></div>
+                <div class="music-bar" style="animation-delay: 0.6s;"></div>
+                <div class="music-bar" style="animation-delay: 0.2s;"></div>
             </div>
+            <span id="music-toggle-label" class="text-[11px] tracking-wide text-charcoal font-medium whitespace-nowrap">
+                Play
+            </span>
+        </button>
 
-            <div class="py-2">
-                <p class="font-sans text-xs md:text-sm tracking-[0.3em] uppercase text-charcoal-muted mb-3">Estás invitado a celebrar el amor de</p>
-                <h1 class="font-serif text-5xl md:text-7xl italic font-normal text-charcoal leading-tight">
-                    Carolina <span class="text-gold font-editorial">&amp;</span> Manolo
-                </h1>
-            </div>
-
-            <p class="font-editorial text-xl md:text-2xl italic text-charcoal-muted max-w-md mx-auto leading-relaxed">
-                "Hay momentos en la vida que son mágicos por sí solos, pero compartirlos con quienes amamos los hace eternos."
-            </p>
-
-            <div class="pt-4">
-                <button id="open-invitation-btn" type="button" class="group relative inline-flex items-center gap-3 px-9 py-4 rounded-full bg-gold text-white font-medium text-xs md:text-sm tracking-[0.2em] uppercase shadow-lg shadow-gold/30 hover:bg-gold-dark hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer">
-                    <i data-lucide="mail-open" class="w-4 h-4 transition-transform group-hover:-rotate-6"></i>
-                    <span>Abrir Invitación</span>
-                </button>
-                <p class="text-[11px] text-charcoal-muted mt-4 tracking-wider flex items-center justify-center gap-1.5">
-                    <i data-lucide="music" class="w-3.5 h-3.5 text-gold-dark"></i>
-                    <span>Música: “Qué bien te ves” · Tercer Cielo</span>
-                </p>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==========================================
-         REPRODUCTOR FLOTANTE: "QUÉ BIEN TE VES"
-    =========================================== -->
-    <div id="music-widget" class="fixed bottom-5 right-5 z-40 hidden flex-col items-end gap-3">
-        <!-- Panel desplegable -->
-        <div id="music-panel" class="hidden w-80 max-w-[calc(100vw-2.5rem)] bg-white/95 backdrop-blur-md border border-gold/40 rounded-2xl shadow-2xl p-4 text-charcoal">
-            <div class="flex items-start justify-between gap-2 mb-3">
-                <div class="min-w-0">
-                    <p class="text-[10px] uppercase tracking-[0.2em] text-gold-dark font-semibold">Música de fondo</p>
-                    <h4 class="font-serif text-base font-semibold text-charcoal truncate">Qué bien te ves</h4>
-                    <p class="text-xs text-charcoal-muted truncate">Tercer Cielo</p>
-                </div>
-                <button id="close-music-panel" type="button" class="p-1.5 rounded-full hover:bg-pearl text-charcoal-muted hover:text-charcoal transition-colors cursor-pointer" title="Minimizar">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-
-            <!-- Reproductor YouTube integrado -->
-            <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-pearl mb-3 border border-gold/30">
-                <iframe id="yt-player-frame"
-                    class="w-full h-full"
-                    src=""
-                    title="Tercer Cielo - Qué bien te ves"
-                    frameborder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen>
-                </iframe>
-            </div>
-
-            <!-- Controles -->
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <button id="panel-play-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gold text-white text-[11px] uppercase tracking-wider hover:bg-gold-dark transition-colors cursor-pointer">
-                    <i data-lucide="play" class="w-3.5 h-3.5"></i>
-                    <span id="panel-play-text">Reproducir</span>
-                </button>
-
-                <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-pearl border border-gold/40 text-charcoal text-[11px] uppercase tracking-wider hover:bg-champagne transition-colors cursor-pointer" title="Cargar archivo MP3 desde tu dispositivo">
-                    <i data-lucide="upload" class="w-3.5 h-3.5 text-gold-dark"></i>
-                    <span>Subir MP3 local</span>
-                    <input type="file" id="local-mp3-input" accept="audio/*" class="hidden">
-                </label>
-            </div>
-
-            <p id="audio-source-status" class="text-[10px] text-charcoal-muted mt-2.5 leading-relaxed">
-                Fuente: YouTube integrado. También puedes subir tu archivo MP3 local para reproducirlo sin interrupciones.
-            </p>
-        </div>
-
-        <!-- Botones flotantes compactos -->
-        <div class="flex items-center gap-2">
-            <button id="audio-toggle-btn" type="button" title="Reproducir o pausar música" class="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white/95 backdrop-blur-md text-gold-dark border border-gold/50 shadow-lg hover:scale-105 transition-all duration-300 music-paused cursor-pointer">
-                <div class="flex items-end gap-[3px] h-4 shrink-0">
-                    <div class="music-bar" style="animation-delay: 0s;"></div>
-                    <div class="music-bar" style="animation-delay: 0.3s;"></div>
-                    <div class="music-bar" style="animation-delay: 0.6s;"></div>
-                    <div class="music-bar" style="animation-delay: 0.2s;"></div>
-                </div>
-                <span class="hidden sm:inline text-[11px] tracking-wide text-charcoal font-medium whitespace-nowrap">
-                    Qué bien te ves · Tercer Cielo
-                </span>
-            </button>
-
-            <button id="expand-music-btn" type="button" title="Abrir reproductor" class="w-10 h-10 rounded-full bg-white/95 backdrop-blur-md text-gold-dark border border-gold/50 shadow-lg flex items-center justify-center hover:scale-105 transition-all duration-300 cursor-pointer">
-                <i data-lucide="list-music" class="w-4 h-4"></i>
-            </button>
-        </div>
-
-        <!-- Audio HTML5 oculto para MP3 local -->
-        <audio id="local-audio-player" loop></audio>
+        <audio id="musicaBoda" src="./cancion.mp3" loop preload="auto"></audio>
     </div>
 
     <!-- ==========================================
@@ -237,8 +147,8 @@
         <!-- 2. HERO / PORTADA PRINCIPAL -->
         <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
             <div class="absolute inset-0">
-                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=80"
-                     onerror="this.src='https://placehold.co/1920x1080/F8F3EC/C9A25C?text=Carolina+%26+Manolo'"
+                <img src="./foto-portada.jpg"
+                     onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/F8F3EC/C9A25C?text=foto-portada.jpg';"
                      alt="Carolina y Manolo"
                      class="w-full h-full object-cover object-center scale-105">
                 <!-- Velo luminoso cálido en lugar de verde oscuro -->
@@ -333,6 +243,12 @@
                     <div class="space-y-12 md:space-y-16">
                         <div class="relative flex flex-col md:flex-row items-start md:items-center reveal">
                             <div class="md:w-1/2 md:pr-12 pl-14 md:pl-0 md:text-right">
+                                <div class="mb-4 overflow-hidden rounded-2xl border border-gold-light shadow-sm max-w-sm md:ml-auto">
+                                    <img src="./foto-historia-1.jpg"
+                                         onerror="this.onerror=null;this.src='https://placehold.co/640x420/F8F3EC/C9A25C?text=foto-historia-1.jpg';"
+                                         alt="Cómo nos conocimos"
+                                         class="w-full h-44 object-cover">
+                                </div>
                                 <span class="font-editorial italic text-xl text-blush-dark font-medium">El comienzo</span>
                                 <h4 class="font-serif text-2xl text-charcoal mt-1 mb-2">Cómo nos conocimos</h4>
                                 <p class="text-charcoal-muted text-sm leading-relaxed">
@@ -351,6 +267,12 @@
                                 <i data-lucide="coffee" class="w-4 h-4 text-gold-dark"></i>
                             </div>
                             <div class="md:w-1/2 md:pl-12 pl-14 text-left">
+                                <div class="mb-4 overflow-hidden rounded-2xl border border-gold-light shadow-sm max-w-sm">
+                                    <img src="./foto-historia-2.jpg"
+                                         onerror="this.onerror=null;this.src='https://placehold.co/640x420/F8F3EC/C9A25C?text=foto-historia-2.jpg';"
+                                         alt="La primera cita"
+                                         class="w-full h-44 object-cover">
+                                </div>
                                 <span class="font-editorial italic text-xl text-blush-dark font-medium">Un café inolvidable</span>
                                 <h4 class="font-serif text-2xl text-charcoal mt-1 mb-2">La primera cita</h4>
                                 <p class="text-charcoal-muted text-sm leading-relaxed">
@@ -361,6 +283,12 @@
 
                         <div class="relative flex flex-col md:flex-row items-start md:items-center reveal">
                             <div class="md:w-1/2 md:pr-12 pl-14 md:pl-0 md:text-right">
+                                <div class="mb-4 overflow-hidden rounded-2xl border border-gold-light shadow-sm max-w-sm md:ml-auto">
+                                    <img src="./foto-historia-3.jpg"
+                                         onerror="this.onerror=null;this.src='https://placehold.co/640x420/F8F3EC/C9A25C?text=foto-historia-3.jpg';"
+                                         alt="La propuesta"
+                                         class="w-full h-44 object-cover">
+                                </div>
                                 <span class="font-editorial italic text-xl text-blush-dark font-medium">El momento perfecto</span>
                                 <h4 class="font-serif text-2xl text-charcoal mt-1 mb-2">La propuesta</h4>
                                 <p class="text-charcoal-muted text-sm leading-relaxed">
@@ -438,38 +366,56 @@
 
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5 reveal">
                     <div class="col-span-2 md:col-span-1 row-span-2 overflow-hidden rounded-2xl cursor-pointer group relative shadow-sm border border-white" onclick="openLightbox(this.querySelector('img').src)">
-                        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80"
-                             onerror="this.src='https://placehold.co/600x800/F3E8DE/C9A25C?text=Amor'"
-                             alt="Foto de boda 1" class="w-full h-full object-cover min-h-[280px] group-hover:scale-105 transition-transform duration-700">
+                        <img src="./foto-galeria-1.jpg"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x800/F3E8DE/C9A25C?text=foto-galeria-1.jpg';"
+                             alt="Foto de galería 1" class="w-full h-full object-cover min-h-[280px] group-hover:scale-105 transition-transform duration-700">
                         <div class="absolute inset-0 bg-gold/0 group-hover:bg-charcoal/20 transition-colors flex items-center justify-center">
                             <i data-lucide="zoom-in" class="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
                         </div>
                     </div>
 
                     <div class="overflow-hidden rounded-2xl cursor-pointer group relative aspect-[4/3] shadow-sm border border-white" onclick="openLightbox(this.querySelector('img').src)">
-                        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80"
-                             onerror="this.src='https://placehold.co/600x450/F3E8DE/C9A25C?text=Carolina+%26+Manolo'"
-                             alt="Foto de boda 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <img src="./foto-galeria-2.jpg"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x450/F3E8DE/C9A25C?text=foto-galeria-2.jpg';"
+                             alt="Foto de galería 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                         <div class="absolute inset-0 bg-gold/0 group-hover:bg-charcoal/20 transition-colors flex items-center justify-center">
                             <i data-lucide="zoom-in" class="w-7 h-7 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
                         </div>
                     </div>
 
                     <div class="overflow-hidden rounded-2xl cursor-pointer group relative aspect-[4/3] shadow-sm border border-white" onclick="openLightbox(this.querySelector('img').src)">
-                        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80"
-                             onerror="this.src='https://placehold.co/600x450/F3E8DE/C9A25C?text=Celebraci%C3%B3n'"
-                             alt="Foto de boda 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <img src="./foto-galeria-3.jpg"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x450/F3E8DE/C9A25C?text=foto-galeria-3.jpg';"
+                             alt="Foto de galería 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                         <div class="absolute inset-0 bg-gold/0 group-hover:bg-charcoal/20 transition-colors flex items-center justify-center">
                             <i data-lucide="zoom-in" class="w-7 h-7 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
                         </div>
                     </div>
 
-                    <div class="overflow-hidden rounded-2xl cursor-pointer group relative aspect-[4/3] col-span-2 md:col-span-2 shadow-sm border border-white" onclick="openLightbox(this.querySelector('img').src)">
-                        <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1200&q=80"
-                             onerror="this.src='https://placehold.co/900x450/F3E8DE/C9A25C?text=Para+Siempre'"
-                             alt="Foto de boda 4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="overflow-hidden rounded-2xl cursor-pointer group relative aspect-[4/3] shadow-sm border border-white" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="./foto-galeria-4.jpg"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x450/F3E8DE/C9A25C?text=foto-galeria-4.jpg';"
+                             alt="Foto de galería 4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                         <div class="absolute inset-0 bg-gold/0 group-hover:bg-charcoal/20 transition-colors flex items-center justify-center">
-                            <i data-lucide="zoom-in" class="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                            <i data-lucide="zoom-in" class="w-7 h-7 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                        </div>
+                    </div>
+
+                    <div class="overflow-hidden rounded-2xl cursor-pointer group relative aspect-[4/3] shadow-sm border border-white" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="./foto-galeria-5.jpg"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x450/F3E8DE/C9A25C?text=foto-galeria-5.jpg';"
+                             alt="Foto de galería 5" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gold/0 group-hover:bg-charcoal/20 transition-colors flex items-center justify-center">
+                            <i data-lucide="zoom-in" class="w-7 h-7 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                        </div>
+                    </div>
+
+                    <div class="overflow-hidden rounded-2xl cursor-pointer group relative aspect-[4/3] shadow-sm border border-white" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="./foto-galeria-6.jpg"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x450/F3E8DE/C9A25C?text=foto-galeria-6.jpg';"
+                             alt="Foto de galería 6" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gold/0 group-hover:bg-charcoal/20 transition-colors flex items-center justify-center">
+                            <i data-lucide="zoom-in" class="w-7 h-7 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
                         </div>
                     </div>
                 </div>
@@ -542,116 +488,89 @@
         }
 
         // ==========================================
-        // 1. BOTÓN "ABRIR INVITACIÓN" (100% INSTANTÁNEO)
+        // 1. AUDIO LOCAL (CANCION.MP3) + AUTOPROPLAY
+        // ==========================================
+        const musicaBoda = document.getElementById('musicaBoda');
+        const audioToggleBtn = document.getElementById('audio-toggle-btn');
+        const musicToggleLabel = document.getElementById('music-toggle-label');
+        const musicWidget = document.getElementById('music-widget');
+
+        function updateMusicUI(playing) {
+            if (audioToggleBtn) {
+                audioToggleBtn.classList.toggle('music-paused', !playing);
+            }
+            if (musicToggleLabel) {
+                musicToggleLabel.textContent = playing ? 'Pausa' : 'Play';
+            }
+        }
+
+        function tryPlayAudio() {
+            if (!musicaBoda) return Promise.resolve(false);
+            return musicaBoda.play()
+                .then(() => {
+                    updateMusicUI(true);
+                    return true;
+                })
+                .catch(() => {
+                    updateMusicUI(false);
+                    return false;
+                });
+        }
+
+        function toggleMusic() {
+            if (!musicaBoda) return;
+            if (musicaBoda.paused) {
+                tryPlayAudio();
+            } else {
+                musicaBoda.pause();
+                updateMusicUI(false);
+            }
+        }
+
+        if (audioToggleBtn) {
+            audioToggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleMusic();
+            });
+        }
+
+        if (musicaBoda) {
+            musicaBoda.addEventListener('play', () => updateMusicUI(true));
+            musicaBoda.addEventListener('pause', () => updateMusicUI(false));
+        }
+
+        // Reintento automático en el primer clic/toque si el navegador bloqueó el autoplay
+        let autoplayUnlocked = false;
+        function handleFirstInteraction() {
+            if (autoplayUnlocked) return;
+            tryPlayAudio().then((ok) => {
+                if (ok) {
+                    autoplayUnlocked = true;
+                    document.removeEventListener('pointerdown', handleFirstInteraction);
+                    document.removeEventListener('touchstart', handleFirstInteraction);
+                    document.removeEventListener('click', handleFirstInteraction);
+                }
+            });
+        }
+        document.addEventListener('pointerdown', handleFirstInteraction, { passive: true });
+        document.addEventListener('touchstart', handleFirstInteraction, { passive: true });
+        document.addEventListener('click', handleFirstInteraction, { passive: true });
+
+        // ==========================================
+        // 2. BOTÓN "ABRIR INVITACIÓN"
         // ==========================================
         const openBtn = document.getElementById('open-invitation-btn');
         const welcomeOverlay = document.getElementById('welcome-overlay');
-        const musicWidget = document.getElementById('music-widget');
 
         if (openBtn) {
             openBtn.addEventListener('click', () => {
-                // Ocultar la pantalla de bienvenida inmediatamente sin depender del audio
                 welcomeOverlay.classList.add('hidden-overlay');
                 if (musicWidget) {
                     musicWidget.classList.remove('hidden');
                     musicWidget.classList.add('flex');
                 }
                 setTimeout(checkReveal, 250);
-
-                // Intentar iniciar la música de forma segura sin bloquear la interfaz
-                try {
-                    startMusic();
-                } catch (err) {
-                    console.warn('No se pudo iniciar la música automáticamente:', err);
-                }
-            });
-        }
-
-        // ==========================================
-        // 2. MÚSICA: "QUÉ BIEN TE VES" - TERCER CIELO
-        // ==========================================
-        const YOUTUBE_SEARCH_EMBED = "https://www.youtube.com/embed?listType=search&list=Tercer+Cielo+Que+bien+te+ves&autoplay=1&rel=0";
-        const musicPanel = document.getElementById('music-panel');
-        const audioToggleBtn = document.getElementById('audio-toggle-btn');
-        const expandMusicBtn = document.getElementById('expand-music-btn');
-        const closeMusicPanelBtn = document.getElementById('close-music-panel');
-        const panelPlayBtn = document.getElementById('panel-play-btn');
-        const panelPlayText = document.getElementById('panel-play-text');
-        const ytPlayerFrame = document.getElementById('yt-player-frame');
-        const localMp3Input = document.getElementById('local-mp3-input');
-        const localAudioPlayer = document.getElementById('local-audio-player');
-        const audioSourceStatus = document.getElementById('audio-source-status');
-
-        let isMusicPlaying = false;
-        let usingLocalMp3 = false;
-
-        function updateMusicUI(playing) {
-            isMusicPlaying = playing;
-            if (audioToggleBtn) {
-                audioToggleBtn.classList.toggle('music-paused', !playing);
-            }
-            if (panelPlayText) {
-                panelPlayText.textContent = playing ? 'Pausar' : 'Reproducir';
-            }
-        }
-
-        function startMusic() {
-            try {
-                if (usingLocalMp3 && localAudioPlayer) {
-                    localAudioPlayer.play()
-                        .then(() => updateMusicUI(true))
-                        .catch(() => updateMusicUI(false));
-                } else if (ytPlayerFrame) {
-                    ytPlayerFrame.src = YOUTUBE_SEARCH_EMBED;
-                    updateMusicUI(true);
-                }
-            } catch (err) {
-                console.warn('Error al iniciar audio:', err);
-                updateMusicUI(false);
-            }
-        }
-
-        function pauseMusic() {
-            try {
-                if (usingLocalMp3 && localAudioPlayer) {
-                    localAudioPlayer.pause();
-                } else if (ytPlayerFrame) {
-                    ytPlayerFrame.src = "";
-                }
-            } catch (err) {
-                console.warn('Error al pausar audio:', err);
-            }
-            updateMusicUI(false);
-        }
-
-        function toggleMusic() {
-            if (isMusicPlaying) {
-                pauseMusic();
-            } else {
-                startMusic();
-            }
-        }
-
-        if (audioToggleBtn) audioToggleBtn.addEventListener('click', toggleMusic);
-        if (panelPlayBtn) panelPlayBtn.addEventListener('click', toggleMusic);
-        if (expandMusicBtn) expandMusicBtn.addEventListener('click', () => musicPanel.classList.toggle('hidden'));
-        if (closeMusicPanelBtn) closeMusicPanelBtn.addEventListener('click', () => musicPanel.classList.add('hidden'));
-
-        if (localMp3Input) {
-            localMp3Input.addEventListener('change', (e) => {
-                try {
-                    const file = e.target.files[0];
-                    if (!file) return;
-                    if (ytPlayerFrame) ytPlayerFrame.src = "";
-                    localAudioPlayer.src = URL.createObjectURL(file);
-                    usingLocalMp3 = true;
-                    audioSourceStatus.textContent = `Reproduciendo archivo local: ${file.name}`;
-                    startMusic();
-                    showToast('¡MP3 local cargado!');
-                } catch (err) {
-                    console.warn('Error cargando MP3:', err);
-                    showToast('No se pudo cargar el archivo');
-                }
+                tryPlayAudio();
             });
         }
 
@@ -713,6 +632,7 @@
             createPetals();
             animatePetals();
             checkReveal();
+            tryPlayAudio();
         });
 
         // ==========================================
