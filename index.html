@@ -3,17 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Carolina & Manolo | Nuestra Boda</title>
+    <title>Carolina Elias &amp; Manolo Samayoa — 27 de Diciembre de 2026</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
+    <!-- Google Fonts: Cormorant Garamond & Montserrat -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Canvas Confetti -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
     <script>
         tailwind.config = {
@@ -23,26 +21,19 @@
                         ivory: '#FFFCF8',
                         pearl: '#F8F3EC',
                         champagne: '#F3E8DE',
-                        mintlight: '#F8F3EC',
                         gold: {
                             DEFAULT: '#C9A25C',
                             light: '#E5D3B3',
                             dark: '#A67C37'
                         },
-                        charcoal: {
-                            DEFAULT: '#3D352E',
-                            muted: '#5C5248'
-                        },
-                        blush: {
-                            DEFAULT: '#C9A25C',
-                            light: '#E5D3B3',
-                            dark: '#A67C37'
+                        ink: {
+                            DEFAULT: '#3D342B',
+                            soft: '#5C4E41'
                         }
                     },
                     fontFamily: {
-                        serif: ['"Playfair Display"', '"Cormorant Garamond"', 'serif'],
-                        editorial: ['"Cormorant Garamond"', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Montserrat"', 'system-ui', 'sans-serif']
                     }
                 }
             }
@@ -50,63 +41,95 @@
     </script>
 
     <style>
-        body {
+        /* Estilos base con paleta clara y elegante */
+        html, body {
             background-color: #FFFCF8;
-            color: #3E3A36;
+            color: #3D342B;
             overflow-x: hidden;
         }
 
-        /* Animación de aparición suave al hacer scroll */
-        .reveal {
-            opacity: 0;
-            transform: translateY(28px);
-            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
+        body.locked {
+            overflow: hidden;
+            height: 100vh;
         }
 
-        /* Lienzo de pétalos y destellos dorados */
-        #petals-canvas {
+        /* Fondo degradado suave marfil -> perla -> champán */
+        .page-bg {
+            background: linear-gradient(180deg, #FFFCF8 0%, #F8F3EC 45%, #F3E8DE 100%);
+        }
+
+        /* Partículas doradas flotantes */
+        #particles-canvas {
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
             pointer-events: none;
-            z-index: 30;
+            z-index: 10;
         }
 
         /* Pantalla de bienvenida */
         #welcome-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: radial-gradient(circle at top, #FFFCF8 0%, #F8F3EC 55%, #F3E8DE 100%);
             transition: opacity 0.8s ease, visibility 0.8s ease;
         }
+
         #welcome-overlay.hidden-overlay {
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
         }
 
-        /* Ondas del botón de música */
+        /* Animación de aparición suave al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Barras animadas del botón flotante de música */
         .music-bar {
             width: 3px;
-            background-color: currentColor;
+            background-color: #A67C37;
             border-radius: 9999px;
-            animation: sound-wave 1.1s ease-in-out infinite;
+            animation: soundWave 1.1s ease-in-out infinite;
         }
+
         .music-paused .music-bar {
             animation-play-state: paused;
             height: 4px !important;
         }
-        @keyframes sound-wave {
+
+        @keyframes soundWave {
             0%, 100% { height: 4px; }
             50% { height: 14px; }
         }
 
-        /* Borde editorial dorado sutil */
-        .editorial-border {
-            border: 1px solid #E5D3B3;
+        /* Divisor dorado sutil */
+        .gold-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #C9A25C, transparent);
+        }
+
+        /* Botón dorado principal */
+        .btn-gold {
+            background: linear-gradient(135deg, #C9A25C 0%, #A67C37 100%);
+            color: #FFFFFF;
+            box-shadow: 0 10px 26px rgba(166, 124, 55, 0.28);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(166, 124, 55, 0.36);
         }
 
         /* Notificación toast */
@@ -115,366 +138,309 @@
         }
     </style>
 </head>
-<body class="font-sans antialiased selection:bg-gold/25 selection:text-charcoal">
+<body class="font-sans antialiased page-bg locked selection:bg-gold-light selection:text-ink">
 
-    <!-- Lienzo de partículas doradas y pétalos -->
-    <canvas id="petals-canvas"></canvas>
+    <!-- Lienzo de partículas doradas flotantes -->
+    <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+    <!-- ÚNICO AUDIO LOCAL (SIN YOUTUBE) -->
+    <audio id="musicaBoda" src="./cancion.mp3" loop preload="auto"></audio>
 
     <!-- ==========================================
-         REPRODUCTOR FLOTANTE SIMPLE: CANCION.MP3
+         1. PANTALLA DE BIENVENIDA (OVERLAY)
     =========================================== -->
-    <div id="music-widget" class="fixed bottom-5 right-5 z-40 hidden flex-col items-end gap-2">
-        <button id="audio-toggle-btn" type="button" title="Reproducir o pausar música" class="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white/95 backdrop-blur-md text-gold-dark border border-gold/50 shadow-lg hover:scale-105 transition-all duration-300 music-paused cursor-pointer">
-            <div class="flex items-end gap-[3px] h-4 shrink-0">
-                <div class="music-bar" style="animation-delay: 0s;"></div>
-                <div class="music-bar" style="animation-delay: 0.3s;"></div>
-                <div class="music-bar" style="animation-delay: 0.6s;"></div>
-                <div class="music-bar" style="animation-delay: 0.2s;"></div>
+    <div id="welcome-overlay" class="flex items-center justify-center p-6 text-center">
+        <div class="relative z-10 w-full max-w-lg rounded-3xl bg-ivory/95 border border-gold-light px-6 py-12 sm:px-10 sm:py-14 shadow-2xl">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-champagne border border-gold-light text-gold-dark text-[11px] font-medium tracking-[0.25em] uppercase mb-6">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span>Nos Casamos</span>
             </div>
-            <span id="music-toggle-label" class="text-[11px] tracking-wide text-charcoal font-medium whitespace-nowrap">
-                Play
-            </span>
-        </button>
 
-        <audio id="musicaBoda" src="./cancion.mp3" loop preload="auto"></audio>
+            <h1 class="font-serif text-4xl sm:text-6xl font-semibold text-ink leading-tight">
+                Carolina Elias
+                <span class="block italic font-normal text-gold my-1">&amp;</span>
+                Manolo Samayoa
+            </h1>
+
+            <div class="gold-divider w-24 mx-auto my-6"></div>
+
+            <p class="text-xs sm:text-sm tracking-[0.18em] uppercase text-ink-soft font-medium">
+                27 de Diciembre de 2026 • 2:00 PM
+            </p>
+
+            <div class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pearl border border-gold-light text-gold-dark text-[11px] tracking-[0.08em]">
+                <i data-lucide="ticket" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>Pase individual — Válido únicamente para 1 persona</span>
+            </div>
+
+            <div class="mt-9">
+                <button id="open-invitation-btn" type="button"
+                        class="btn-gold inline-flex items-center justify-center gap-2.5 px-9 py-4 rounded-full text-xs sm:text-sm font-medium tracking-[0.2em] uppercase cursor-pointer">
+                    <i data-lucide="mail-open" class="w-4 h-4"></i>
+                    <span>Abrir Invitación</span>
+                </button>
+            </div>
+        </div>
     </div>
+
+    <!-- ==========================================
+         BOTÓN FLOTANTE DE MÚSICA (PLAY / PAUSA)
+    =========================================== -->
+    <button id="music-toggle-btn" type="button" aria-label="Reproducir o pausar música"
+            class="fixed bottom-5 right-5 z-40 hidden items-center gap-2.5 px-4 py-2.5 rounded-full bg-ivory/95 backdrop-blur-md border border-gold text-gold-dark shadow-lg hover:scale-105 transition-transform cursor-pointer music-paused">
+        <div class="flex items-end gap-[3px] h-4 shrink-0" aria-hidden="true">
+            <div class="music-bar" style="animation-delay: 0s;"></div>
+            <div class="music-bar" style="animation-delay: 0.25s;"></div>
+            <div class="music-bar" style="animation-delay: 0.5s;"></div>
+        </div>
+        <span id="music-toggle-label" class="text-[11px] font-medium tracking-wider uppercase text-ink whitespace-nowrap">
+            Play
+        </span>
+    </button>
 
     <!-- ==========================================
          CONTENIDO PRINCIPAL
     =========================================== -->
-    <main id="main-content" class="relative z-10">
+    <main class="relative z-20">
 
-        <!-- 2. HERO / PORTADA PRINCIPAL -->
-        <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
-            <div class="absolute inset-0">
-                <img src="./foto-portada.jpg"
-                     onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/F8F3EC/C9A25C?text=foto-portada.jpg';"
-                     alt="Carolina y Manolo"
-                     class="w-full h-full object-cover object-center scale-105">
-                <!-- Velo luminoso cálido en lugar de verde oscuro -->
-                <div class="absolute inset-0 bg-gradient-to-b from-white/75 via-ivory/65 to-ivory"></div>
-            </div>
+        <!-- 2. PORTADA PRINCIPAL + CUENTA REGRESIVA -->
+        <section class="min-h-screen flex flex-col items-center justify-center px-5 pt-16 pb-20 text-center">
+            <div class="max-w-3xl w-full mx-auto">
+                <p class="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-gold-dark font-medium mb-4">
+                    Con la bendición de Dios y nuestras familias
+                </p>
 
-            <div class="relative z-10 text-center px-6 max-w-4xl mx-auto pt-16 pb-20">
-                <div class="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-gold/40 text-gold-dark text-xs tracking-[0.25em] uppercase mb-8 shadow-sm">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                    <span>¡Nos Casamos!</span>
-                </div>
-
-                <h2 class="font-serif text-5xl sm:text-7xl md:text-8xl text-charcoal font-normal tracking-tight leading-none">
-                    Carolina <span class="font-editorial italic text-gold">&amp;</span> Manolo
+                <h2 class="font-serif text-5xl sm:text-7xl font-semibold text-ink leading-none">
+                    Carolina Elias
+                    <span class="font-serif italic font-normal text-gold mx-1 sm:mx-2">&amp;</span>
+                    Manolo Samayoa
                 </h2>
 
-                <p class="font-editorial italic text-2xl sm:text-3xl text-charcoal-muted mt-6 max-w-2xl mx-auto">
-                    Carolina Elias &amp; Manolo Samayoa
-                </p>
-
-                <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 text-charcoal font-sans text-xs sm:text-sm tracking-[0.2em] uppercase">
-                    <span class="flex items-center gap-2 bg-white/80 px-4 py-2 rounded-full border border-gold-light">
-                        <i data-lucide="calendar" class="w-4 h-4 text-gold-dark"></i>
-                        Domingo, 27 de Diciembre de 2026 • 2:00 PM
-                    </span>
-                    <span class="flex items-center gap-2 bg-white/80 px-4 py-2 rounded-full border border-gold-light">
-                        <i data-lucide="map-pin" class="w-4 h-4 text-gold-dark"></i>
-                        Casa de Habitación
-                    </span>
-                </div>
-
-                <!-- Nota discreta de pase individual -->
-                <div class="mt-5 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/85 backdrop-blur-sm border border-gold/40 text-gold-dark text-[11px] sm:text-xs tracking-[0.2em] uppercase shadow-sm">
+                <div class="mt-5 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-ivory/90 border border-gold-light text-gold-dark text-[11px] tracking-[0.12em] uppercase shadow-sm">
                     <i data-lucide="ticket" class="w-3.5 h-3.5"></i>
-                    <span>Pase individual — Válido para 1 persona</span>
+                    <span>Pase individual — Válido únicamente para 1 persona</span>
                 </div>
 
-                <div class="mt-12 animate-bounce">
-        </section>
+                <!-- Marco de foto de portada -->
+                <div class="max-w-sm sm:max-w-md mx-auto mt-9 mb-10 p-3 bg-white rounded-t-full rounded-b-3xl border border-gold-light shadow-xl">
+                    <img src="./foto-portada.jpg"
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x1000/F8F3EC/A67C37?text=foto-portada.jpg';"
+                         alt="Carolina Elias y Manolo Samayoa"
+                         class="w-full aspect-[4/5] object-cover rounded-t-full rounded-b-2xl block bg-champagne">
+                </div>
 
-        <!-- Frase emotiva -->
-        <section id="frase" class="py-20 px-6 bg-ivory text-center relative">
-            <div class="max-w-3xl mx-auto reveal">
-                <i data-lucide="heart" class="w-7 h-7 text-blush mx-auto mb-6 fill-blush/25"></i>
-                <p class="font-editorial italic text-2xl sm:text-3xl md:text-4xl text-charcoal leading-relaxed">
-                    “Hay amores que llegan para quedarse, para iluminar cada día y convertir lo cotidiano en extraordinario. Hoy, con la bendición de Dios y de nuestras familias, queremos invitarte a ser testigo de nuestro para siempre.”
+                <p class="font-serif italic text-xl sm:text-2xl text-ink-soft max-w-2xl mx-auto leading-relaxed mb-10 px-2">
+                    “Hay amores que llegan para quedarse, para iluminar cada día y convertir lo cotidiano en extraordinario.”
                 </p>
-                <div class="w-20 h-[1px] bg-gold mx-auto mt-8"></div>
-            </div>
-        </section>
 
-        <!-- 3. CUENTA REGRESIVA -->
-        <section class="py-20 px-6 bg-pearl/70 border-y border-gold/20">
-            <div class="max-w-4xl mx-auto text-center reveal">
-                <p class="font-sans text-xs tracking-[0.3em] uppercase text-gold-dark font-semibold mb-3">Falta muy poco</p>
-                <h3 class="font-serif text-3xl sm:text-4xl text-charcoal mb-10">Cuenta regresiva para el gran día</h3>
-
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
-                    <div class="bg-white rounded-2xl p-6 shadow-sm editorial-border flex flex-col items-center justify-center">
-                        <span id="days" class="font-serif text-4xl sm:text-5xl text-charcoal font-semibold tabular-nums">00</span>
-                        <span class="text-xs uppercase tracking-[0.2em] text-gold-dark mt-2">Días</span>
-                    </div>
-                    <div class="bg-white rounded-2xl p-6 shadow-sm editorial-border flex flex-col items-center justify-center">
-                        <span id="hours" class="font-serif text-4xl sm:text-5xl text-charcoal font-semibold tabular-nums">00</span>
-                        <span class="text-xs uppercase tracking-[0.2em] text-gold-dark mt-2">Horas</span>
-                    </div>
-                    <div class="bg-white rounded-2xl p-6 shadow-sm editorial-border flex flex-col items-center justify-center">
-                        <span id="minutes" class="font-serif text-4xl sm:text-5xl text-charcoal font-semibold tabular-nums">00</span>
-                        <span class="text-xs uppercase tracking-[0.2em] text-gold-dark mt-2">Minutos</span>
-                    </div>
-                    <div class="bg-white rounded-2xl p-6 shadow-sm editorial-border flex flex-col items-center justify-center">
-                        <span id="seconds" class="font-serif text-4xl sm:text-5xl text-blush-dark font-semibold tabular-nums">00</span>
-                        <span class="text-xs uppercase tracking-[0.2em] text-gold-dark mt-2">Segundos</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. NUESTRA HISTORIA (TIMELINE) -->
-        <section class="py-24 px-6 bg-ivory">
-            <div class="max-w-5xl mx-auto">
-                <div class="text-center mb-16 reveal">
-                    <p class="font-sans text-xs tracking-[0.3em] uppercase text-gold-dark font-semibold mb-3">Capítulos de amor</p>
-                    <h3 class="font-serif text-4xl sm:text-5xl text-charcoal">Nuestra Historia</h3>
-                    <div class="w-16 h-[1px] bg-gold mx-auto mt-5"></div>
-                </div>
-
-                <div class="relative">
-                    <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-[1px] bg-gold/40 -translate-x-1/2"></div>
-                    <div class="md:hidden absolute left-6 top-0 bottom-0 w-[1px] bg-gold/40"></div>
-
-                    <div class="space-y-12 md:space-y-16">
-                        <div class="relative flex flex-col md:flex-row items-start md:items-center reveal">
-                            <div class="md:w-1/2 md:pr-12 pl-14 md:pl-0 md:text-right">
-                                <div class="mb-4 overflow-hidden rounded-2xl border border-gold-light shadow-sm max-w-sm md:ml-auto">
-                                    <img src="./foto-historia-1.jpg"
-                                         onerror="this.onerror=null;this.src='https://placehold.co/640x420/F8F3EC/C9A25C?text=foto-historia-1.jpg';"
-                                         alt="Cómo nos conocimos"
-                                         class="w-full h-44 object-cover">
-                                </div>
-                                <span class="font-editorial italic text-xl text-blush-dark font-medium">El comienzo</span>
-                                <h4 class="font-serif text-2xl text-charcoal mt-1 mb-2">Cómo nos conocimos</h4>
-                                <p class="text-charcoal-muted text-sm leading-relaxed">
-                                    Entre risas, miradas cómplices y el destino haciendo de las suyas, nuestros caminos se cruzaron y desde el primer instante supimos que algo mágico estaba por comenzar.
-                                </p>
-                            </div>
-                            <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white border-2 border-gold flex items-center justify-center shadow-sm z-10">
-                                <i data-lucide="sparkles" class="w-4 h-4 text-gold-dark"></i>
-                            </div>
-                            <div class="hidden md:block md:w-1/2 pl-12"></div>
-                        </div>
-
-                        <div class="relative flex flex-col md:flex-row items-start md:items-center reveal">
-                            <div class="hidden md:block md:w-1/2 pr-12"></div>
-                            <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white border-2 border-gold flex items-center justify-center shadow-sm z-10">
-                                <i data-lucide="coffee" class="w-4 h-4 text-gold-dark"></i>
-                            </div>
-                            <div class="md:w-1/2 md:pl-12 pl-14 text-left">
-                                <div class="mb-4 overflow-hidden rounded-2xl border border-gold-light shadow-sm max-w-sm">
-                                    <img src="./foto-historia-2.jpg"
-                                         onerror="this.onerror=null;this.src='https://placehold.co/640x420/F8F3EC/C9A25C?text=foto-historia-2.jpg';"
-                                         alt="La primera cita"
-                                         class="w-full h-44 object-cover">
-                                </div>
-                                <span class="font-editorial italic text-xl text-blush-dark font-medium">Un café inolvidable</span>
-                                <h4 class="font-serif text-2xl text-charcoal mt-1 mb-2">La primera cita</h4>
-                                <p class="text-charcoal-muted text-sm leading-relaxed">
-                                    Las horas pasaron volando como minutos. Descubrimos sueños compartidos, una risa contagiosa y la certeza de que queríamos seguir escribiendo esta historia juntos.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="relative flex flex-col md:flex-row items-start md:items-center reveal">
-                            <div class="md:w-1/2 md:pr-12 pl-14 md:pl-0 md:text-right">
-                                <div class="mb-4 overflow-hidden rounded-2xl border border-gold-light shadow-sm max-w-sm md:ml-auto">
-                                    <img src="./foto-historia-3.jpg"
-                                         onerror="this.onerror=null;this.src='https://placehold.co/640x420/F8F3EC/C9A25C?text=foto-historia-3.jpg';"
-                                         alt="La propuesta"
-                                         class="w-full h-44 object-cover">
-                                </div>
-                                <span class="font-editorial italic text-xl text-blush-dark font-medium">El momento perfecto</span>
-                                <h4 class="font-serif text-2xl text-charcoal mt-1 mb-2">La propuesta</h4>
-                                <p class="text-charcoal-muted text-sm leading-relaxed">
-                                    Con el corazón latiendo a mil por hora y una sonrisa que iluminaba todo, llegó la pregunta más importante de nuestras vidas bajo un cielo lleno de ilusión.
-                                </p>
-                            </div>
-                            <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white border-2 border-gold flex items-center justify-center shadow-sm z-10">
-                                <i data-lucide="gem" class="w-4 h-4 text-gold-dark"></i>
-                            </div>
-                            <div class="hidden md:block md:w-1/2 pl-12"></div>
-                        </div>
-
-                        <div class="relative flex flex-col md:flex-row items-start md:items-center reveal">
-                            <div class="hidden md:block md:w-1/2 pr-12"></div>
-                            <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-gold border-2 border-white flex items-center justify-center text-white shadow-md z-10">
-                                <i data-lucide="heart" class="w-4 h-4 fill-white"></i>
-                            </div>
-                            <div class="md:w-1/2 md:pl-12 pl-14 text-left">
-                                <span class="font-editorial italic text-xl text-gold-dark font-medium">Domingo, 27 de Diciembre de 2026</span>
-                                <h4 class="font-serif text-2xl text-charcoal mt-1 mb-2">¡El Gran Sí!</h4>
-                                <p class="text-charcoal-muted text-sm leading-relaxed">
-                                    Celebramos el inicio de nuestro matrimonio rodeados de nuestra familia y amigos en Casa de Habitación a las 2:00 PM. ¡Prepárate para brindar, reír y celebrar juntos!
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. DETALLES DEL EVENTO -->
-        <section class="py-24 px-6 bg-champagne/60 border-y border-gold-light">
-            <div class="max-w-5xl mx-auto">
-                <div class="text-center mb-16 reveal">
-                    <p class="font-sans text-xs tracking-[0.3em] uppercase text-gold-dark font-semibold mb-3">Cuándo &amp; Dónde</p>
-                    <h3 class="font-serif text-4xl sm:text-5xl text-charcoal">Detalles del Evento</h3>
-                    <div class="w-16 h-[1px] bg-gold mx-auto mt-5"></div>
-                </div>
-
+                <!-- Cuenta regresiva en tiempo real -->
                 <div class="max-w-xl mx-auto">
-                    <div class="bg-white rounded-3xl p-8 sm:p-10 text-center shadow-sm editorial-border reveal hover:shadow-md transition-shadow">
-                        <div class="w-16 h-16 rounded-full bg-pearl mx-auto flex items-center justify-center text-gold-dark mb-6 border border-gold-light">
-                            <i data-lucide="heart" class="w-8 h-8"></i>
-                        </div>
-                        <p class="text-xs uppercase tracking-[0.25em] text-gold-dark font-semibold mb-2">Ceremonia y Recepción</p>
-                        <h4 class="font-serif text-3xl text-charcoal mb-3">Casa de Habitación</h4>
-                        <p class="text-charcoal font-medium mb-1">Domingo, 27 de Diciembre de 2026</p>
-                        <p class="text-gold-dark font-serif text-xl italic mb-4">2:00 PM (14:00 hrs)</p>
-                        <p class="text-sm text-charcoal-muted mb-8 leading-relaxed">
-                            Nos encantará compartir este momento tan especial, el brindis y la celebración junto a nuestros seres queridos.
-                        </p>
-                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                            <a href="https://maps.google.com/?q=Guatemala" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-gold text-white text-xs uppercase tracking-widest hover:bg-gold-dark transition-colors w-full sm:w-auto shadow-sm">
-                                <i data-lucide="map-pin" class="w-4 h-4"></i> Ver Mapa
-                            </a>
-                            <button id="add-calendar-btn" type="button"
-                                    class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-pearl border border-gold/40 text-charcoal text-xs uppercase tracking-widest hover:bg-champagne transition-colors w-full sm:w-auto cursor-pointer">
-                                <i data-lucide="calendar-plus" class="w-4 h-4 text-gold-dark"></i> Agendar Fecha
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 7. GALERÍA DE FOTOS (FONDO CLARO PERLA) -->
-        <section class="py-24 px-6 bg-pearl/80 border-y border-gold/20">
-            <div class="max-w-6xl mx-auto">
-                <div class="text-center mb-16 reveal">
-                    <p class="font-sans text-xs tracking-[0.3em] uppercase text-gold-dark font-semibold mb-3">Momentos capturados</p>
-                    <h3 class="font-serif text-4xl sm:text-5xl text-charcoal">Galería de Amor</h3>
-                    <div class="w-16 h-[1px] bg-gold mx-auto mt-5"></div>
-                </div>
-
-                <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5 reveal">
-                    <div class="col-span-2 md:col-span-1 row-span-2 overflow-hidden rounded-2xl cursor-pointer group relative shadow-sm border border-white" onclick="openLightbox(this.querySelector('img').src)">
-                        <img src="./foto-galeria-1.jpg"
-                             onerror="this.onerror=null;this.src='https://placehold.co/600x800/F3E8DE/C9A25C?text=foto-galeria-1.jpg';"
-                             alt="Foto de galería 1" class="w-full h-full object-cover min-h-[280px] group-hover:scale-105 transition-transform duration-700">
-                        <div class="absolute inset-0 bg-gold/0 group-hover:bg-charcoal/20 transition-colors flex items-center justify-center">
-                            <i data-lucide="zoom-in" class="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
-                        </div>
-                    </div>
-
-                    <div class="overflow-hidden rounded-2xl cursor-pointer group relative aspect-[4/3] shadow-sm border border-white" onclick="openLightbox(this.querySelector('img').src)">
-                        <img src="./foto-galeria-2.jpg"
-                             onerror="this.onerror=null;this.src='https://placehold.co/600x450/F3E8DE/C9A25C?text=foto-galeria-2.jpg';"
-                             alt="Foto de galería 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                        <div class="absolute inset-0 bg-gold/0 group-hover:bg-charcoal/20 transition-colors flex items-center justify-center">
-                            <i data-lucide="zoom-in" class="w-7 h-7 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
-                        </div>
-                    </div>
-
-                    <div class="overflow-hidden rounded-2xl cursor-pointer group relative aspect-[4/3] shadow-sm border border-white" onclick="openLightbox(this.querySelector('img').src)">
-                        <img src="./foto-galeria-3.jpg"
-                             onerror="this.onerror=null;this.src='https://placehold.co/600x450/F3E8DE/C9A25C?text=foto-galeria-3.jpg';"
-                             alt="Foto de galería 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                        <div class="absolute inset-0 bg-gold/0 group-hover:bg-charcoal/20 transition-colors flex items-center justify-center">
-                            <i data-lucide="zoom-in" class="w-7 h-7 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
-                        </div>
-                    </div>
-
-                    <div class="overflow-hidden rounded-2xl cursor-pointer group relative aspect-[4/3] shadow-sm border border-white" onclick="openLightbox(this.querySelector('img').src)">
-                        <img src="./foto-galeria-4.jpg"
-                             onerror="this.onerror=null;this.src='https://placehold.co/600x450/F3E8DE/C9A25C?text=foto-galeria-4.jpg';"
-                             alt="Foto de galería 4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                        <div class="absolute inset-0 bg-gold/0 group-hover:bg-charcoal/20 transition-colors flex items-center justify-center">
-                            <i data-lucide="zoom-in" class="w-7 h-7 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
-                        </div>
-                    </div>
-
-                    <div class="overflow-hidden rounded-2xl cursor-pointer group relative aspect-[4/3] shadow-sm border border-white" onclick="openLightbox(this.querySelector('img').src)">
-                        <img src="./foto-galeria-5.jpg"
-                             onerror="this.onerror=null;this.src='https://placehold.co/600x450/F3E8DE/C9A25C?text=foto-galeria-5.jpg';"
-                             alt="Foto de galería 5" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                        <div class="absolute inset-0 bg-gold/0 group-hover:bg-charcoal/20 transition-colors flex items-center justify-center">
-                            <i data-lucide="zoom-in" class="w-7 h-7 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
-                        </div>
-                    </div>
-
-                    <div class="overflow-hidden rounded-2xl cursor-pointer group relative aspect-[4/3] shadow-sm border border-white" onclick="openLightbox(this.querySelector('img').src)">
-                        <img src="./foto-galeria-6.jpg"
-                             onerror="this.onerror=null;this.src='https://placehold.co/600x450/F3E8DE/C9A25C?text=foto-galeria-6.jpg';"
-                             alt="Foto de galería 6" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                        <div class="absolute inset-0 bg-gold/0 group-hover:bg-charcoal/20 transition-colors flex items-center justify-center">
-                            <i data-lucide="zoom-in" class="w-7 h-7 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Lightbox Modal -->
-        <div id="lightbox" class="fixed inset-0 z-50 bg-charcoal/85 hidden items-center justify-center p-4 backdrop-blur-sm" onclick="closeLightbox()">
-            <button type="button" class="absolute top-6 right-6 text-white/90 hover:text-white p-2 cursor-pointer" onclick="closeLightbox()">
-                <i data-lucide="x" class="w-8 h-8"></i>
-            </button>
-            <img id="lightbox-img" src="" alt="Vista ampliada" class="max-w-full max-h-[85vh] rounded-xl shadow-2xl object-contain" onclick="event.stopPropagation()">
-        </div>
-
-        <!-- 8. MESA DE REGALOS -->
-        <section class="py-24 px-6 bg-ivory">
-            <div class="max-w-3xl mx-auto text-center reveal">
-                <div class="w-14 h-14 rounded-full bg-blush-light/60 mx-auto flex items-center justify-center text-blush-dark mb-5">
-                    <i data-lucide="gift" class="w-7 h-7"></i>
-                </div>
-                <p class="font-sans text-xs tracking-[0.3em] uppercase text-gold-dark font-semibold mb-2">Muestras de cariño</p>
-                <h3 class="font-serif text-4xl text-charcoal mb-4">Mesa de Regalos</h3>
-                <p class="text-charcoal-muted text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-                    Tu presencia en nuestro gran día es el mejor regalo que podríamos pedir. Si deseas tener un detalle con nosotros para iniciar nuestro nuevo hogar, puedes hacerlo a través de lluvia de sobres el día del evento. ¡Gracias por tu cariño!
-                </p>
-            </div>
-        </section>
-
-        <!-- 9. DETALLE DE INVITACIÓN INDIVIDUAL (REEMPLAZA RSVP) -->
-        <section class="py-16 px-6 bg-mintlight/65 border-t border-gold/20">
-            <div class="max-w-xl mx-auto reveal">
-                <div class="bg-white rounded-3xl p-8 sm:p-10 text-center shadow-sm editorial-border">
-                    <div class="w-12 h-12 rounded-full bg-pearl mx-auto flex items-center justify-center text-gold-dark mb-4 border border-gold-light">
-                        <i data-lucide="ticket" class="w-6 h-6"></i>
-                    </div>
-                    <p class="text-xs uppercase tracking-[0.25em] text-gold-dark font-semibold mb-2">Pase Exclusivo</p>
-                    <h3 class="font-serif text-2xl sm:text-3xl text-charcoal mb-3">Invitación Individual</h3>
-                    <p class="text-charcoal-muted text-sm sm:text-base leading-relaxed">
-                        Válida únicamente para <span class="font-semibold text-charcoal">1 persona</span>. Con mucho cariño te esperamos para compartir este día tan especial con nosotros.
+                    <p class="text-[11px] tracking-[0.28em] uppercase text-gold-dark font-medium mb-4">
+                        Cuenta regresiva para el gran día
                     </p>
+                    <div class="grid grid-cols-4 gap-2.5 sm:gap-4">
+                        <div class="bg-ivory/95 border border-gold-light rounded-2xl py-4 px-2 sm:py-5 shadow-sm">
+                            <span id="days" class="block font-serif text-3xl sm:text-5xl font-semibold text-gold-dark leading-none tabular-nums">00</span>
+                            <span class="block text-[10px] sm:text-xs uppercase tracking-[0.16em] text-ink-soft mt-2">Días</span>
+                        </div>
+                        <div class="bg-ivory/95 border border-gold-light rounded-2xl py-4 px-2 sm:py-5 shadow-sm">
+                            <span id="hours" class="block font-serif text-3xl sm:text-5xl font-semibold text-gold-dark leading-none tabular-nums">00</span>
+                            <span class="block text-[10px] sm:text-xs uppercase tracking-[0.16em] text-ink-soft mt-2">Horas</span>
+                        </div>
+                        <div class="bg-ivory/95 border border-gold-light rounded-2xl py-4 px-2 sm:py-5 shadow-sm">
+                            <span id="minutes" class="block font-serif text-3xl sm:text-5xl font-semibold text-gold-dark leading-none tabular-nums">00</span>
+                            <span class="block text-[10px] sm:text-xs uppercase tracking-[0.16em] text-ink-soft mt-2">Minutos</span>
+                        </div>
+                        <div class="bg-ivory/95 border border-gold-light rounded-2xl py-4 px-2 sm:py-5 shadow-sm">
+                            <span id="seconds" class="block font-serif text-3xl sm:text-5xl font-semibold text-gold-dark leading-none tabular-nums">00</span>
+                            <span class="block text-[10px] sm:text-xs uppercase tracking-[0.16em] text-ink-soft mt-2">Segundos</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- 10. FOOTER MINIMALISTA Y LIMPIO -->
-        <footer class="py-12 px-6 bg-gradient-to-b from-pearl to-champagne text-charcoal text-center border-t border-gold-light">
-            <div class="max-w-2xl mx-auto">
-                <p class="font-editorial italic text-xl sm:text-2xl text-charcoal tracking-wide">
-                    Carolina Elias &amp; Manolo Samayoa <span class="text-gold mx-2">•</span> 27 de Diciembre de 2026
+        <!-- 3. CEREMONIA Y RECEPCIÓN (TARJETA UNIFICADA) -->
+        <section id="evento" class="py-16 sm:py-20 px-5">
+            <div class="max-w-xl mx-auto bg-ivory/95 border border-gold-light rounded-3xl p-8 sm:p-12 text-center shadow-lg reveal">
+                <div class="w-16 h-16 rounded-full bg-pearl border border-gold-light mx-auto flex items-center justify-center text-gold-dark mb-5">
+                    <i data-lucide="heart" class="w-7 h-7"></i>
+                </div>
+                <p class="text-[11px] tracking-[0.28em] uppercase text-gold-dark font-medium mb-2">Cuándo y Dónde</p>
+                <h3 class="font-serif text-4xl sm:text-5xl font-semibold text-ink">Ceremonia y Recepción</h3>
+                <div class="gold-divider w-20 mx-auto my-6"></div>
+
+                <div class="space-y-2.5 text-ink-soft text-sm sm:text-base">
+                    <p><span class="font-semibold text-ink">Fecha:</span> Domingo, 27 de Diciembre de 2026</p>
+                    <p><span class="font-semibold text-ink">Hora:</span> 2:00 PM</p>
+                    <p><span class="font-semibold text-ink">Lugar:</span> Casa de Habitación</p>
+                </div>
+
+                <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                    <a href="https://www.google.com/maps/search/?api=1&query=14.706786,-91.768908"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn-gold w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-xs font-medium tracking-[0.16em] uppercase">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        <span>Ver Mapa</span>
+                    </a>
+                    <button id="download-ics-btn" type="button"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-pearl border border-gold text-gold-dark text-xs font-medium tracking-[0.16em] uppercase hover:bg-champagne transition-colors cursor-pointer">
+                        <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                        <span>Agendar Fecha</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. NUESTRA HISTORIA -->
+        <section id="historia" class="py-16 sm:py-20 px-5">
+            <div class="max-w-5xl mx-auto text-center">
+                <p class="text-[11px] tracking-[0.28em] uppercase text-gold-dark font-medium mb-2">Capítulos de amor</p>
+                <h3 class="font-serif text-4xl sm:text-5xl font-semibold text-ink">Nuestra Historia</h3>
+                <div class="gold-divider w-20 mx-auto mt-4 mb-12"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+                    <article class="bg-white border border-gold-light rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                        <img src="./foto-historia-1.jpg"
+                             onerror="this.onerror=null;this.src='https://placehold.co/640x480/F8F3EC/A67C37?text=foto-historia-1.jpg';"
+                             alt="El comienzo"
+                             class="w-full aspect-[4/3] object-cover bg-champagne">
+                        <div class="p-6">
+                            <h4 class="font-serif text-2xl font-semibold text-gold-dark mb-2">El Comienzo</h4>
+                            <p class="text-sm text-ink-soft leading-relaxed">
+                                El momento en que nuestros caminos se cruzaron y nació una historia llena de alegría y complicidad.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="bg-white border border-gold-light rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                        <img src="./foto-historia-2.jpg"
+                             onerror="this.onerror=null;this.src='https://placehold.co/640x480/F8F3EC/A67C37?text=foto-historia-2.jpg';"
+                             alt="Unidos en amor"
+                             class="w-full aspect-[4/3] object-cover bg-champagne">
+                        <div class="p-6">
+                            <h4 class="font-serif text-2xl font-semibold text-gold-dark mb-2">Unidos en Amor</h4>
+                            <p class="text-sm text-ink-soft leading-relaxed">
+                                Cada paso compartido fortaleció nuestro sueño de caminar de la mano y construir un hogar juntos.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="bg-white border border-gold-light rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                        <img src="./foto-historia-3.jpg"
+                             onerror="this.onerror=null;this.src='https://placehold.co/640x480/F8F3EC/A67C37?text=foto-historia-3.jpg';"
+                             alt="El gran sí"
+                             class="w-full aspect-[4/3] object-cover bg-champagne">
+                        <div class="p-6">
+                            <h4 class="font-serif text-2xl font-semibold text-gold-dark mb-2">El Gran Sí</h4>
+                            <p class="text-sm text-ink-soft leading-relaxed">
+                                Con el corazón lleno de ilusión, nos preparamos para celebrar nuestro día más especial junto a ti.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. GALERÍA CON LIGHTBOX -->
+        <section id="galeria" class="py-16 sm:py-20 px-5">
+            <div class="max-w-5xl mx-auto text-center">
+                <p class="text-[11px] tracking-[0.28em] uppercase text-gold-dark font-medium mb-2">Momentos capturados</p>
+                <h3 class="font-serif text-4xl sm:text-5xl font-semibold text-ink">Galería</h3>
+                <div class="gold-divider w-20 mx-auto mt-4 mb-12"></div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 reveal">
+                    <div class="overflow-hidden rounded-2xl border border-gold-light bg-white shadow-sm cursor-pointer group" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="./foto-galeria-1.jpg"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x600/F3E8DE/A67C37?text=foto-galeria-1.jpg';"
+                             alt="Foto de galería 1"
+                             class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="overflow-hidden rounded-2xl border border-gold-light bg-white shadow-sm cursor-pointer group" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="./foto-galeria-2.jpg"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x600/F3E8DE/A67C37?text=foto-galeria-2.jpg';"
+                             alt="Foto de galería 2"
+                             class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="overflow-hidden rounded-2xl border border-gold-light bg-white shadow-sm cursor-pointer group" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="./foto-galeria-3.jpg"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x600/F3E8DE/A67C37?text=foto-galeria-3.jpg';"
+                             alt="Foto de galería 3"
+                             class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="overflow-hidden rounded-2xl border border-gold-light bg-white shadow-sm cursor-pointer group" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="./foto-galeria-4.jpg"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x600/F3E8DE/A67C37?text=foto-galeria-4.jpg';"
+                             alt="Foto de galería 4"
+                             class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="overflow-hidden rounded-2xl border border-gold-light bg-white shadow-sm cursor-pointer group" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="./foto-galeria-5.jpg"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x600/F3E8DE/A67C37?text=foto-galeria-5.jpg';"
+                             alt="Foto de galería 5"
+                             class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="overflow-hidden rounded-2xl border border-gold-light bg-white shadow-sm cursor-pointer group" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="./foto-galeria-6.jpg"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x600/F3E8DE/A67C37?text=foto-galeria-6.jpg';"
+                             alt="Foto de galería 6"
+                             class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. MESA DE REGALOS (SOLO LLUVIA DE SOBRES, SIN CUENTA BANCARIA) -->
+        <section id="regalos" class="py-12 sm:py-16 px-5">
+            <div class="max-w-xl mx-auto bg-ivory/95 border border-gold-light rounded-3xl p-8 sm:p-10 text-center shadow-sm reveal">
+                <div class="w-14 h-14 rounded-full bg-champagne border border-gold-light mx-auto flex items-center justify-center text-gold-dark mb-4">
+                    <i data-lucide="gift" class="w-6 h-6"></i>
+                </div>
+                <p class="text-[11px] tracking-[0.28em] uppercase text-gold-dark font-medium mb-2">Muestras de cariño</p>
+                <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-ink">Mesa de Regalos</h3>
+                <div class="gold-divider w-16 mx-auto my-5"></div>
+                <p class="text-sm sm:text-base text-ink-soft leading-relaxed">
+                    Tu presencia en nuestro gran día es el regalo más valioso que podríamos pedir. Si deseas tener un detalle especial con nosotros para iniciar nuestro nuevo hogar, contaremos con <span class="font-semibold text-ink">lluvia de sobres</span> el día de la celebración.
                 </p>
             </div>
-        </footer>
+        </section>
+
+        <!-- 7. INVITACIÓN INDIVIDUAL -->
+        <section id="pase" class="py-12 sm:py-16 px-5">
+            <div class="max-w-xl mx-auto bg-ivory/95 border border-gold-light rounded-3xl p-8 sm:p-10 text-center shadow-sm reveal">
+                <div class="w-14 h-14 rounded-full bg-pearl border border-gold-light mx-auto flex items-center justify-center text-gold-dark mb-4">
+                    <i data-lucide="ticket" class="w-6 h-6"></i>
+                </div>
+                <p class="text-[11px] tracking-[0.28em] uppercase text-gold-dark font-medium mb-2">Pase Exclusivo</p>
+                <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-ink">Invitación Individual</h3>
+                <div class="gold-divider w-16 mx-auto my-5"></div>
+                <p class="text-sm sm:text-base text-ink-soft leading-relaxed">
+                    Hemos preparado este espacio con mucho cariño. Este pase es <span class="font-semibold text-ink">válido únicamente para 1 persona</span>.
+                </p>
+            </div>
+        </section>
 
     </main>
 
+    <!-- 8. PIE DE PÁGINA MINIMALISTA -->
+    <footer class="relative z-20 mt-10 py-10 px-5 border-t border-gold-light bg-pearl/80 text-center">
+        <p class="font-serif italic text-xl sm:text-2xl text-ink tracking-wide">
+            Carolina Elias &amp; Manolo Samayoa <span class="text-gold mx-2">•</span> 27 de Diciembre de 2026
+        </p>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/90 p-4 backdrop-blur-sm" onclick="closeLightbox()">
+        <button type="button" aria-label="Cerrar imagen" class="absolute top-5 right-5 text-white/90 hover:text-white p-2 cursor-pointer" onclick="closeLightbox()">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="Vista ampliada" class="max-w-full max-h-[85vh] rounded-2xl border-2 border-gold-light shadow-2xl object-contain" onclick="event.stopPropagation()">
+    </div>
+
     <!-- Notificación Toast -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-charcoal text-ivory px-6 py-3 rounded-full shadow-xl border border-gold/40 text-xs tracking-wider uppercase flex items-center gap-2 opacity-0 translate-y-10 pointer-events-none">
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-ink text-ivory px-5 py-3 rounded-full shadow-xl border border-gold-light/50 text-xs tracking-wider uppercase flex items-center gap-2 opacity-0 translate-y-8 pointer-events-none">
         <i data-lucide="check" class="w-4 h-4 text-gold-light"></i>
-        <span id="toast-message">Copiado al portapapeles</span>
+        <span id="toast-message">Listo</span>
     </div>
 
     <script>
@@ -483,24 +449,25 @@
             if (window.lucide) {
                 lucide.createIcons();
             }
-        } catch (err) {
-            console.warn('Lucide no disponible:', err);
+        } catch (error) {
+            console.warn('No se pudieron inicializar los iconos:', error);
         }
 
         // ==========================================
-        // 1. AUDIO LOCAL (CANCION.MP3) + AUTOPROPLAY
+        // 1. AUDIO LOCAL ./cancion.mp3 (SIN YOUTUBE)
         // ==========================================
         const musicaBoda = document.getElementById('musicaBoda');
-        const audioToggleBtn = document.getElementById('audio-toggle-btn');
+        const musicToggleBtn = document.getElementById('music-toggle-btn');
         const musicToggleLabel = document.getElementById('music-toggle-label');
-        const musicWidget = document.getElementById('music-widget');
+        const openInvitationBtn = document.getElementById('open-invitation-btn');
+        const welcomeOverlay = document.getElementById('welcome-overlay');
 
-        function updateMusicUI(playing) {
-            if (audioToggleBtn) {
-                audioToggleBtn.classList.toggle('music-paused', !playing);
+        function updateMusicUI(isPlaying) {
+            if (musicToggleBtn) {
+                musicToggleBtn.classList.toggle('music-paused', !isPlaying);
             }
             if (musicToggleLabel) {
-                musicToggleLabel.textContent = playing ? 'Pausa' : 'Play';
+                musicToggleLabel.textContent = isPlaying ? 'Pausa' : 'Play';
             }
         }
 
@@ -517,103 +484,91 @@
                 });
         }
 
-        function toggleMusic() {
-            if (!musicaBoda) return;
-            if (musicaBoda.paused) {
-                tryPlayAudio();
-            } else {
-                musicaBoda.pause();
-                updateMusicUI(false);
-            }
-        }
-
-        if (audioToggleBtn) {
-            audioToggleBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                toggleMusic();
-            });
-        }
-
         if (musicaBoda) {
             musicaBoda.addEventListener('play', () => updateMusicUI(true));
             musicaBoda.addEventListener('pause', () => updateMusicUI(false));
         }
 
         // Reintento automático en el primer clic/toque si el navegador bloqueó el autoplay
-        let autoplayUnlocked = false;
-        function handleFirstInteraction() {
-            if (autoplayUnlocked) return;
-            tryPlayAudio().then((ok) => {
-                if (ok) {
-                    autoplayUnlocked = true;
-                    document.removeEventListener('pointerdown', handleFirstInteraction);
-                    document.removeEventListener('touchstart', handleFirstInteraction);
-                    document.removeEventListener('click', handleFirstInteraction);
-                }
-            });
+        let firstInteractionDone = false;
+        function onFirstInteraction() {
+            if (firstInteractionDone) return;
+            firstInteractionDone = true;
+            tryPlayAudio();
         }
-        document.addEventListener('pointerdown', handleFirstInteraction, { passive: true });
-        document.addEventListener('touchstart', handleFirstInteraction, { passive: true });
-        document.addEventListener('click', handleFirstInteraction, { passive: true });
+        document.addEventListener('pointerdown', onFirstInteraction, { passive: true, once: true });
+        document.addEventListener('touchstart', onFirstInteraction, { passive: true, once: true });
 
-        // ==========================================
-        // 2. BOTÓN "ABRIR INVITACIÓN"
-        // ==========================================
-        const openBtn = document.getElementById('open-invitation-btn');
-        const welcomeOverlay = document.getElementById('welcome-overlay');
-
-        if (openBtn) {
-            openBtn.addEventListener('click', () => {
+        // Botón "Abrir Invitación"
+        if (openInvitationBtn && welcomeOverlay) {
+            openInvitationBtn.addEventListener('click', () => {
                 welcomeOverlay.classList.add('hidden-overlay');
-                if (musicWidget) {
-                    musicWidget.classList.remove('hidden');
-                    musicWidget.classList.add('flex');
+                document.body.classList.remove('locked');
+                if (musicToggleBtn) {
+                    musicToggleBtn.classList.remove('hidden');
+                    musicToggleBtn.classList.add('flex');
                 }
-                setTimeout(checkReveal, 250);
                 tryPlayAudio();
+                setTimeout(checkReveal, 200);
+            });
+        }
+
+        // Botón flotante Play / Pausa
+        if (musicToggleBtn) {
+            musicToggleBtn.addEventListener('click', (event) => {
+                event.stopPropagation();
+                if (!musicaBoda) return;
+                if (musicaBoda.paused) {
+                    tryPlayAudio();
+                } else {
+                    musicaBoda.pause();
+                    updateMusicUI(false);
+                }
             });
         }
 
         // ==========================================
-        // 3. PÉTALOS Y DESTELLOS DORADOS FLOTANTES
+        // 2. PARTÍCULAS DORADAS FLOTANTES
         // ==========================================
-        const canvas = document.getElementById('petals-canvas');
+        const canvas = document.getElementById('particles-canvas');
         const ctx = canvas.getContext('2d');
-        let petals = [];
+        let particles = [];
 
         function resizeCanvas() {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
         }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
 
-        function createPetals() {
-            petals = [];
+        function createParticles() {
+            particles = [];
             const count = window.innerWidth < 640 ? 18 : 30;
-            const colors = ['rgba(201, 162, 92, 0.35)', 'rgba(240, 213, 205, 0.5)', 'rgba(255, 252, 248, 0.7)'];
+            const colors = [
+                'rgba(201, 162, 92, 0.35)',
+                'rgba(229, 211, 179, 0.48)',
+                'rgba(166, 124, 55, 0.22)'
+            ];
             for (let i = 0; i < count; i++) {
-                petals.push({
+                particles.push({
                     x: Math.random() * canvas.width,
                     y: Math.random() * canvas.height,
-                    r: Math.random() * 5 + 2.5,
-                    speedY: Math.random() * 0.6 + 0.25,
-                    speedX: Math.random() * 0.5 - 0.25,
+                    radius: Math.random() * 4.5 + 1.8,
+                    speedY: Math.random() * 0.45 + 0.2,
+                    speedX: Math.random() * 0.35 - 0.175,
                     angle: Math.random() * Math.PI * 2,
-                    spin: Math.random() * 0.02 - 0.01,
+                    spin: Math.random() * 0.015 - 0.0075,
                     color: colors[Math.floor(Math.random() * colors.length)]
                 });
             }
         }
 
-        function animatePetals() {
+        function animateParticles() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            petals.forEach(p => {
-                p.y += p.speedY;
-                p.x += p.speedX + Math.sin(p.angle) * 0.25;
+            particles.forEach((p) => {
+                p.y -= p.speedY;
+                p.x += p.speedX + Math.sin(p.angle) * 0.2;
                 p.angle += p.spin;
-                if (p.y > canvas.height + 10) {
-                    p.y = -10;
+                if (p.y < -12) {
+                    p.y = canvas.height + 12;
                     p.x = Math.random() * canvas.width;
                 }
                 ctx.save();
@@ -621,125 +576,120 @@
                 ctx.rotate(p.angle);
                 ctx.fillStyle = p.color;
                 ctx.beginPath();
-                ctx.ellipse(0, 0, p.r, p.r * 0.6, 0, 0, Math.PI * 2);
+                ctx.arc(0, 0, p.radius, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.restore();
             });
-            requestAnimationFrame(animatePetals);
+            requestAnimationFrame(animateParticles);
         }
 
-        window.addEventListener('load', () => {
-            createPetals();
-            animatePetals();
-            checkReveal();
-            tryPlayAudio();
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            createParticles();
         });
 
         // ==========================================
-        // 4. CUENTA REGRESIVA EN TIEMPO REAL
+        // 3. CUENTA REGRESIVA (27 DIC 2026, 2:00 PM)
         // ==========================================
-        const weddingDate = new Date('December 27, 2026 14:00:00').getTime();
+        const weddingTimestamp = new Date('2026-12-27T14:00:00').getTime();
 
         function updateCountdown() {
-            const now = new Date().getTime();
-            const distance = weddingDate - now;
+            const now = Date.now();
+            const distance = Math.max(0, weddingTimestamp - now);
 
-            if (distance > 0) {
-                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((distance / (1000 * 60)) % 60);
+            const seconds = Math.floor((distance / 1000) % 60);
 
-                document.getElementById('days').textContent = String(days).padStart(2, '0');
-                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
-                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
-            }
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
         }
-        setInterval(updateCountdown, 1000);
+
         updateCountdown();
+        setInterval(updateCountdown, 1000);
 
         // ==========================================
-        // 5. SCROLL REVEAL
+        // 4. ANIMACIÓN DE APARICIÓN (SCROLL REVEAL)
         // ==========================================
         function checkReveal() {
-            const reveals = document.querySelectorAll('.reveal');
-            const triggerBottom = window.innerHeight * 0.9;
-            reveals.forEach(el => {
-                if (el.getBoundingClientRect().top < triggerBottom) {
+            const elements = document.querySelectorAll('.reveal');
+            const trigger = window.innerHeight * 0.9;
+            elements.forEach((el) => {
+                if (el.getBoundingClientRect().top < trigger) {
                     el.classList.add('active');
                 }
             });
         }
-        window.addEventListener('scroll', checkReveal);
+
+        window.addEventListener('scroll', checkReveal, { passive: true });
 
         // ==========================================
-        // 6. GALERÍA LIGHTBOX
+        // 5. GALERÍA LIGHTBOX
         // ==========================================
         function openLightbox(src) {
-            const lb = document.getElementById('lightbox');
-            document.getElementById('lightbox-img').src = src;
-            lb.classList.remove('hidden');
-            lb.classList.add('flex');
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = src;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
         }
+
         function closeLightbox() {
-            const lb = document.getElementById('lightbox');
-            lb.classList.add('hidden');
-            lb.classList.remove('flex');
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
         }
 
         // ==========================================
-        // 7. COPIAR CUENTA Y TOAST
+        // 6. TOAST Y DESCARGA DE CALENDARIO (.ICS)
         // ==========================================
-        function showToast(msg) {
+        function showToast(message) {
             const toast = document.getElementById('toast');
-            document.getElementById('toast-message').textContent = msg;
-            toast.classList.remove('opacity-0', 'translate-y-10');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-8');
             toast.classList.add('opacity-100', 'translate-y-0');
             setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-10');
+                toast.classList.add('opacity-0', 'translate-y-8');
                 toast.classList.remove('opacity-100', 'translate-y-0');
             }, 3000);
         }
 
-        function copyAccount() {
-            const text = document.getElementById('account-number').textContent.trim();
-            const tempInput = document.createElement('input');
-            tempInput.value = text;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-            showToast('¡Número de cuenta copiado!');
-        }
-
-        // ==========================================
-        // 8. AGREGAR AL CALENDARIO (.ICS)
-        // ==========================================
-        document.getElementById('add-calendar-btn').addEventListener('click', () => {
+        document.getElementById('download-ics-btn').addEventListener('click', () => {
             const icsContent = [
                 'BEGIN:VCALENDAR',
                 'VERSION:2.0',
                 'BEGIN:VEVENT',
                 'DTSTART:20261227T200000Z',
-                'DTEND:20261228T030000Z',
+                'DTEND:20261228T020000Z',
                 'SUMMARY:Boda de Carolina Elias & Manolo Samayoa',
-                'DESCRIPTION:¡Acompáñanos a celebrar el matrimonio de Carolina Elias y Manolo Samayoa a las 2:00 PM!',
-                'LOCATION:Casa de Habitación',
+                'DESCRIPTION:Ceremonia y Recepción - 2:00 PM',
+                'LOCATION:Casa de Habitación (14.706786, -91.768908)',
                 'END:VEVENT',
                 'END:VCALENDAR'
-            ].join('\n');
+            ].join('\r\n');
 
             const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
             const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'Boda_Carolina_y_Manolo.ics';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'Boda_Carolina_y_Manolo.ics';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
             URL.revokeObjectURL(url);
             showToast('Evento guardado para tu calendario');
+        });
+
+        // Iniciar al cargar la ventana
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            createParticles();
+            animateParticles();
+            checkReveal();
+            tryPlayAudio();
         });
     </script>
 </body>
